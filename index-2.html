@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Nombres — Французькі числівники</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --blue: #003189;
+    --white: #f8f4ef;
+    --red: #c1002b;
+    --blue-light: #4a6fa5;
+    --blue-pale: #dce8f7;
+    --red-light: #f5c6d0;
+    --red-pale: #fdf0f3;
+    --glass: rgba(255,255,255,0.45);
+    --glass-border: rgba(255,255,255,0.7);
+    --shadow: 0 8px 32px rgba(0,49,137,0.12);
+    --shadow-hover: 0 16px 48px rgba(0,49,137,0.22);
+    --radius: 18px;
+    --radius-sm: 10px;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    min-height: 100vh;
+    background: 
+      radial-gradient(ellipse 80% 60% at 20% 10%, #d6e4f7 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 90%, #fce8ec 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 50% 50%, #f5f0ea 0%, transparent 100%);
+    background-color: #f0ece4;
+    color: #1a1a2e;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    text-align: center;
+    padding: 3rem 2rem 1.5rem;
+    position: relative;
+  }
+  .header-flag {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 1rem;
+  }
+  .flag-stripe {
+    width: 8px; height: 36px; border-radius: 4px;
+  }
+  .flag-stripe.bl { background: var(--blue); }
+  .flag-stripe.wh { background: #c8bfb0; }
+  .flag-stripe.rd { background: var(--red); }
+
+  header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--blue);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  header h1 span { color: var(--red); }
+  header p {
+    color: #555;
+    font-size: 1rem;
+    margin-top: 0.4rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem 2rem;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: var(--glass);
+    border: 1.5px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 50px;
+    padding: 0.6rem 1.4rem;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--blue);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.02em;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+    box-shadow: 0 4px 20px rgba(0,49,137,0.3);
+    transform: translateY(-2px);
+  }
+
+  /* ── MODULES ── */
+  .module { display: none; animation: fadeUp 0.4s ease; }
+  .module.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 0.3rem;
+  }
+  .section-sub {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  /* ── GLASS CARD ── */
+  .glass-card {
+    background: var(--glass);
+    border: 1.5px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.8rem;
+  }
+
+  /* ══════════════════════════════════════
+     MODULE 1 — L'Exploration
+  ══════════════════════════════════════ */
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .num-card {
+    background: var(--glass);
+    border: 1.5px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.4rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: visible;
+  }
+  .num-card:hover {
+    transform: scale(1.12) translateY(-4px);
+    z-index: 10;
+    box-shadow: var(--shadow-hover);
+    background: #fff;
+    border-color: var(--blue-light);
+  }
+  .num-card .digit {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .num-card .french {
+    font-size: 0.62rem;
+    color: #666;
+    margin-top: 3px;
+    line-height: 1.2;
+    font-weight: 500;
+  }
+  .num-card .phonetic {
+    font-size: 0.58rem;
+    color: var(--red);
+    font-style: italic;
+    margin-top: 2px;
+  }
+  .num-card .speak-mini {
+    font-size: 0.65rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+    color: var(--blue-light);
+    margin-top: 2px;
+  }
+  .num-card:hover .speak-mini { opacity: 1; }
+
+  /* Special logic block */
+  .logic-block {
+    margin-top: 0.5rem;
+  }
+  .logic-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 1rem;
+  }
+  .logic-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .logic-item {
+    background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.3));
+    border: 1.5px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .logic-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .logic-item.seventy::before { background: linear-gradient(90deg, var(--blue), var(--blue-light)); }
+  .logic-item.eighty::before { background: linear-gradient(90deg, var(--red), #e06080); }
+  .logic-item.ninety::before { background: linear-gradient(90deg, #7b5ea7, #a07dc0); }
+
+  .logic-num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .logic-item.seventy .logic-num { color: var(--blue); }
+  .logic-item.eighty .logic-num { color: var(--red); }
+  .logic-item.ninety .logic-num { color: #7b5ea7; }
+
+  .logic-word {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: #333;
+    margin-bottom: 0.8rem;
+  }
+  .logic-equation {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.8rem;
+  }
+  .eq-box {
+    background: rgba(255,255,255,0.8);
+    border: 1.5px solid currentColor;
+    border-radius: 8px;
+    padding: 0.3rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .eq-op { font-size: 1.1rem; font-weight: 700; color: #888; }
+  .logic-desc { font-size: 0.8rem; color: #666; line-height: 1.5; }
+
+  /* ══════════════════════════════════════
+     MODULE 2 — Dictée Orthographique
+  ══════════════════════════════════════ */
+  .dictee-center {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .big-number {
+    font-family: var(--font-display);
+    font-size: 7rem;
+    font-weight: 900;
+    color: var(--blue);
+    text-align: center;
+    line-height: 1;
+    margin: 1.5rem 0;
+    text-shadow: 0 4px 20px rgba(0,49,137,0.15);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .big-number:hover { transform: scale(1.05); }
+
+  .input-wrapper {
+    position: relative;
+    margin: 1.5rem 0;
+  }
+  .text-input {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    background: rgba(255,255,255,0.7);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: all 0.25s ease;
+    color: #1a1a2e;
+  }
+  .text-input:focus {
+    border-color: var(--blue-light);
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 0 0 4px rgba(74,111,165,0.15);
+  }
+  .text-input.correct { border-color: #2d9e6b; background: rgba(45,158,107,0.08); }
+  .text-input.wrong { border-color: var(--red); background: rgba(193,0,43,0.06); animation: shake 0.4s ease; }
+  .text-input.partial { border-color: #f0a500; background: rgba(240,165,0,0.06); }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  .feedback-box {
+    min-height: 60px;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0.8rem 0;
+    transition: all 0.3s ease;
+  }
+  .feedback-box.success { background: rgba(45,158,107,0.12); border: 1px solid #2d9e6b; color: #1a6b4a; }
+  .feedback-box.error { background: rgba(193,0,43,0.08); border: 1px solid var(--red); color: #8b0018; }
+  .feedback-box.hint { background: rgba(240,165,0,0.1); border: 1px solid #f0a500; color: #7a5200; }
+  .feedback-box.hidden { opacity: 0; border-color: transparent; background: transparent; }
+
+  .highlight-diff { background: rgba(193,0,43,0.2); border-radius: 3px; padding: 1px 2px; }
+  .highlight-correct { background: rgba(45,158,107,0.2); border-radius: 3px; padding: 1px 2px; }
+
+  .btn-row { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem; }
+  .btn {
+    padding: 0.7rem 1.6rem;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: #001f5c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,49,137,0.3);
+  }
+  .btn-secondary {
+    background: transparent;
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+  .btn-secondary:hover {
+    background: var(--blue-pale);
+    transform: translateY(-2px);
+  }
+  .btn-red {
+    background: var(--red);
+    color: #fff;
+  }
+  .btn-red:hover {
+    background: #8b0018;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(193,0,43,0.3);
+  }
+
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .score-pill {
+    background: var(--glass);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+  .score-pill span { color: var(--red); }
+
+  /* ══════════════════════════════════════
+     MODULE 3 — Compréhension Orale
+  ══════════════════════════════════════ */
+  .oral-center {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .listen-btn {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--blue-light));
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 2rem auto;
+    box-shadow: 0 8px 32px rgba(0,49,137,0.3);
+    transition: all 0.2s ease;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .listen-btn:hover { transform: scale(1.08); box-shadow: 0 12px 40px rgba(0,49,137,0.4); }
+  .listen-btn:active { transform: scale(0.97); }
+  .listen-btn svg { width: 36px; height: 36px; }
+
+  .listen-btn.playing {
+    background: linear-gradient(135deg, var(--red), #e06080);
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 8px 32px rgba(193,0,43,0.3); }
+    50% { box-shadow: 0 8px 48px rgba(193,0,43,0.6), 0 0 0 12px rgba(193,0,43,0.1); }
+  }
+
+  .number-input-large {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    text-align: center;
+    width: 100%;
+    max-width: 300px;
+    padding: 0.8rem 1rem;
+    background: rgba(255,255,255,0.7);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius);
+    outline: none;
+    transition: all 0.25s ease;
+    color: var(--blue);
+  }
+  .number-input-large:focus {
+    border-color: var(--blue-light);
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 0 0 4px rgba(74,111,165,0.15);
+  }
+  .number-input-large.correct { border-color: #2d9e6b; color: #2d9e6b; }
+  .number-input-large.wrong { border-color: var(--red); color: var(--red); animation: shake 0.4s ease; }
+
+  .reveal-box {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--blue);
+    min-height: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .reveal-box.visible { opacity: 1; }
+
+  .blitz-progress {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 1rem 0;
+  }
+  .blitz-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+    transition: all 0.3s ease;
+  }
+  .blitz-dot.done { background: #2d9e6b; }
+  .blitz-dot.wrong-dot { background: var(--red); }
+  .blitz-dot.current { background: var(--blue); transform: scale(1.3); }
+
+  .blitz-timer {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--blue);
+    margin: 0.5rem 0;
+  }
+  .blitz-timer.urgent { color: var(--red); animation: timerPulse 0.5s infinite; }
+  @keyframes timerPulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* ══════════════════════════════════════
+     MODULE 4 — Prononciation
+  ══════════════════════════════════════ */
+  .pronun-center {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .pronun-number {
+    font-family: var(--font-display);
+    font-size: 6rem;
+    font-weight: 900;
+    color: var(--blue);
+    line-height: 1;
+    margin: 1.5rem 0 0.5rem;
+  }
+  .pronun-french {
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 0.3rem;
+  }
+  .pronun-phonetic {
+    font-size: 0.9rem;
+    color: var(--red);
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+
+  .mic-btn {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2d9e6b, #1a7a50);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 8px 32px rgba(45,158,107,0.35);
+    transition: all 0.2s ease;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: var(--font-body);
+  }
+  .mic-btn:hover { transform: scale(1.08); }
+  .mic-btn.listening {
+    background: linear-gradient(135deg, var(--red), #e03060);
+    animation: pulse-red 0.8s infinite;
+  }
+  @keyframes pulse-red {
+    0%,100% { box-shadow: 0 8px 32px rgba(193,0,43,0.35); }
+    50% { box-shadow: 0 8px 48px rgba(193,0,43,0.6), 0 0 0 10px rgba(193,0,43,0.1); }
+  }
+  .mic-btn svg { width: 30px; height: 30px; }
+
+  .recognition-result {
+    min-height: 70px;
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    margin: 1rem 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    transition: all 0.3s ease;
+  }
+  .recognition-result.great { background: rgba(45,158,107,0.12); border: 1px solid #2d9e6b; color: #1a6b4a; }
+  .recognition-result.try-again { background: rgba(193,0,43,0.08); border: 1px solid var(--red); color: #8b0018; }
+  .recognition-result.empty { background: transparent; border: 1.5px dashed #ddd; color: #aaa; }
+
+  .streak-display {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 0.5rem;
+  }
+  .streak-display .streak-val { color: var(--blue); font-weight: 600; font-size: 1.1rem; }
+
+  /* Range input for module 3 */
+  .range-wrap { display: flex; align-items: center; gap: 0.8rem; margin: 1rem 0; }
+  .range-wrap label { font-size: 0.85rem; color: #666; white-space: nowrap; }
+  input[type=range] {
+    flex: 1;
+    accent-color: var(--blue);
+    height: 4px;
+    border-radius: 2px;
+  }
+  .range-val {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--blue);
+    font-weight: 500;
+    min-width: 50px;
+  }
+
+  /* Toggle */
+  .toggle-group { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin: 0.5rem 0 1.5rem; }
+  .toggle-btn {
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    border: 1.5px solid var(--blue);
+    background: transparent;
+    color: var(--blue);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+  }
+  .toggle-btn.active {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    position: fixed;
+    background: rgba(10,20,60,0.95);
+    color: #fff;
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s;
+    max-width: 200px;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .tooltip.visible { opacity: 1; }
+
+  /* Mode indicator */
+  .mode-badge {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50px;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Result screen */
+  .result-screen {
+    text-align: center;
+    padding: 2rem;
+  }
+  .result-score {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .result-label { font-size: 1rem; color: #888; margin: 0.3rem 0 1.5rem; }
+  .result-stars { font-size: 2.5rem; letter-spacing: 0.1em; margin: 0.5rem 0; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .big-number { font-size: 5rem; }
+    .pronun-number { font-size: 4rem; }
+    .numbers-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+    .logic-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-flag">
+    <div class="flag-stripe bl"></div>
+    <div class="flag-stripe wh"></div>
+    <div class="flag-stripe rd"></div>
+  </div>
+  <h1>Les <span>Nombres</span></h1>
+  <p>Французькі числівники · Інтерактивна лабораторія</p>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showModule(0)">🔍 Теорія</button>
+  <button class="nav-btn" onclick="showModule(1)">✍️ Правопис</button>
+  <button class="nav-btn" onclick="showModule(2)">🎧 Аудіювання</button>
+  <button class="nav-btn" onclick="showModule(3)">🎤 Вимова</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     MODULE 1: L'Exploration
+═══════════════════════════════════════════ -->
+<div class="module active" id="mod0">
+<div class="container">
+  <h2 class="section-title">L'Exploration — Теорія та Дослідження</h2>
+  <p class="section-sub">Наведіть на число, щоб побачити написання та фонетику. Натисніть 🔊, щоб прослухати.</p>
+
+  <div class="numbers-grid" id="numbersGrid"></div>
+
+  <div class="glass-card logic-block">
+    <p class="logic-title">⚡ Особлива логіка французьких числівників</p>
+    <div class="logic-cards">
+      <!-- 70 -->
+      <div class="logic-item seventy">
+        <div class="logic-num">70</div>
+        <div class="logic-word">soixante-dix</div>
+        <div class="logic-equation">
+          <span class="eq-box" style="color:var(--blue); border-color:var(--blue)">60</span>
+          <span class="eq-op">+</span>
+          <span class="eq-box" style="color:var(--blue-light); border-color:var(--blue-light)">10</span>
+          <span class="eq-op">=</span>
+          <span class="eq-box" style="color:#fff; background:var(--blue); border-color:var(--blue)">70</span>
+        </div>
+        <div class="logic-desc">Французи "рахують" від 60: soixante (60) + dix (10) = septante (70) у бельгійській/швейцарській, але у Франції — soixante-dix.</div>
+      </div>
+      <!-- 80 -->
+      <div class="logic-item eighty">
+        <div class="logic-num">80</div>
+        <div class="logic-word">quatre-vingts</div>
+        <div class="logic-equation">
+          <span class="eq-box" style="color:var(--red); border-color:var(--red)">4</span>
+          <span class="eq-op">×</span>
+          <span class="eq-box" style="color:#e06080; border-color:#e06080">20</span>
+          <span class="eq-op">=</span>
+          <span class="eq-box" style="color:#fff; background:var(--red); border-color:var(--red)">80</span>
+        </div>
+        <div class="logic-desc">Кельтська вігезимальна система! Quatre-vingts = "чотири двадцятки". Зверніть увагу: -s зникає, коли додаються одиниці (81: quatre-vingt-un).</div>
+      </div>
+      <!-- 90 -->
+      <div class="logic-item ninety">
+        <div class="logic-num">90</div>
+        <div class="logic-word">quatre-vingt-dix</div>
+        <div class="logic-equation">
+          <span class="eq-box" style="color:#7b5ea7; border-color:#7b5ea7">4×20</span>
+          <span class="eq-op">+</span>
+          <span class="eq-box" style="color:#a07dc0; border-color:#a07dc0">10</span>
+          <span class="eq-op">=</span>
+          <span class="eq-box" style="color:#fff; background:#7b5ea7; border-color:#7b5ea7">90</span>
+        </div>
+        <div class="logic-desc">Комбінація двох систем: (4×20) + 10. У Бельгії та Швейцарії кажуть nonante (90). Французька математика у дії!</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODULE 2: Dictée Orthographique
+═══════════════════════════════════════════ -->
+<div class="module" id="mod1">
+<div class="container">
+  <h2 class="section-title">Dictée Orthographique — Лабораторія Правопису</h2>
+  <p class="section-sub">Запишіть число літерами французькою. Увага на дефіси!</p>
+
+  <div class="score-bar">
+    <div class="score-pill">Правильно: <span id="d-correct">0</span></div>
+    <div class="score-pill">Помилки: <span id="d-wrong">0</span></div>
+    <div class="score-pill">Серія: <span id="d-streak">0</span> 🔥</div>
+  </div>
+
+  <div class="glass-card dictee-center">
+    <div class="big-number" id="dicteeNumber" title="Натисніть, щоб прослухати">71</div>
+    <div class="input-wrapper">
+      <input type="text" class="text-input" id="dicteeInput" placeholder="Введіть число літерами..." autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="feedback-box hidden" id="dicteeFeedback"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkDictee()">Перевірити ↵</button>
+      <button class="btn btn-secondary" onclick="speakCurrent('dictee')">🔊 Прослухати</button>
+      <button class="btn btn-secondary" onclick="newDicteeNumber()">Наступне →</button>
+    </div>
+
+    <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid rgba(0,0,0,0.08);">
+      <div class="range-wrap">
+        <label>Діапазон від:</label>
+        <input type="range" id="d-min" min="0" max="900" step="1" value="0" oninput="updateRange()">
+        <span class="range-val" id="d-min-val">0</span>
+      </div>
+      <div class="range-wrap">
+        <label>до:</label>
+        <input type="range" id="d-max" min="1" max="1000" step="1" value="100" oninput="updateRange()">
+        <span class="range-val" id="d-max-val">100</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODULE 3: Compréhension Orale
+═══════════════════════════════════════════ -->
+<div class="module" id="mod2">
+<div class="container">
+  <h2 class="section-title">Compréhension Orale — Аудіювання</h2>
+  <p class="section-sub">Прослухайте число і введіть його цифрами.</p>
+
+  <div class="glass-card oral-center">
+    <div id="oral-normal-mode">
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="toggle-0-100" onclick="setOralRange(0,100,this)">0–100</button>
+        <button class="toggle-btn" id="toggle-0-1000" onclick="setOralRange(0,1000,this)">0–1000</button>
+        <button class="toggle-btn" onclick="startBlitz()">⚡ Бліц (×10)</button>
+      </div>
+
+      <button class="listen-btn" id="listenBtn" onclick="playOralNumber()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        Прослухати
+      </button>
+
+      <div class="reveal-box" id="revealBox">—</div>
+
+      <input type="number" class="number-input-large" id="oralInput" placeholder="?" autocomplete="off">
+
+      <div class="feedback-box hidden" id="oralFeedback" style="margin-top:1rem;"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="checkOral()">Перевірити ↵</button>
+        <button class="btn btn-secondary" onclick="playOralNumber()">🔊 Ще раз</button>
+        <button class="btn btn-secondary" onclick="newOralNumber(true)">Пропустити →</button>
+      </div>
+    </div>
+
+    <!-- BLITZ MODE -->
+    <div id="oral-blitz-mode" style="display:none;">
+      <div class="mode-badge">⚡ БЛІЦ-РЕЖИМ</div>
+      <div class="blitz-timer" id="blitzTimer">10.0</div>
+      <div class="blitz-progress" id="blitzProgress"></div>
+
+      <button class="listen-btn" id="blitzListenBtn" onclick="blitzPlay()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        Прослухати
+      </button>
+
+      <input type="number" class="number-input-large" id="blitzInput" placeholder="?" autocomplete="off" oninput="checkBlitzAuto()">
+      <div class="feedback-box hidden" id="blitzFeedback"></div>
+      <div style="margin-top:1rem;">
+        <button class="btn btn-red" onclick="stopBlitz()">✕ Зупинити</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODULE 4: Prononciation
+═══════════════════════════════════════════ -->
+<div class="module" id="mod3">
+<div class="container">
+  <h2 class="section-title">Prononciation — Мовний Тренажер</h2>
+  <p class="section-sub">Вимовте число французькою і отримайте миттєвий фідбек.</p>
+
+  <div class="glass-card pronun-center">
+    <div class="score-bar" style="justify-content:center;">
+      <div class="score-pill">Серія: <span id="p-streak">0</span> 🔥</div>
+      <div class="score-pill">Правильно: <span id="p-correct">0</span></div>
+    </div>
+
+    <div class="pronun-number" id="pronunNumber">99</div>
+    <div class="pronun-french" id="pronunFrench">quatre-vingt-dix-neuf</div>
+    <div class="pronun-phonetic" id="pronunPhonetic">[катр-ван-діс-нёф]</div>
+
+    <button class="btn btn-secondary" onclick="speakCurrent('pronun')" style="margin-bottom:1rem;">🔊 Прослухати зразок</button>
+
+    <!-- Support note -->
+    <div id="micSupportNote" style="font-size:0.82rem;color:#888;margin-bottom:0.5rem;line-height:1.5;"></div>
+
+    <!-- MIC area -->
+    <div id="pronunMicArea">
+      <button class="mic-btn" id="micBtn" onclick="startRecognition()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+        Говорити
+      </button>
+    </div>
+
+    <!-- FALLBACK text input (shown when mic unavailable) -->
+    <div id="pronunFallback" style="display:none; width:100%; margin-bottom:0.5rem;">
+      <div class="input-wrapper">
+        <input type="text" class="text-input" id="fallbackInput"
+          placeholder="Введіть число французькою (наприклад: soixante-dix)..."
+          autocomplete="off" autocorrect="off" spellcheck="false"
+          style="text-align:center; font-size:1rem;"
+          onkeydown="if(event.key==='Enter') checkFallback()">
+      </div>
+      <div class="btn-row" style="margin-top:0.5rem;">
+        <button class="btn btn-primary" onclick="checkFallback()">Перевірити ↵</button>
+      </div>
+    </div>
+
+    <div class="recognition-result empty" id="recognitionResult">Натисніть мікрофон і вимовте число французькою</div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="newPronunNumber()">Наступне →</button>
+    </div>
+
+    <div class="range-wrap" style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid rgba(0,0,0,0.08);">
+      <label>Діапазон до:</label>
+      <input type="range" id="p-max" min="10" max="1000" step="10" value="100" oninput="updatePronunRange()">
+      <span class="range-val" id="p-max-val">100</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Tooltip -->
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   FRENCH NUMBER GENERATOR — ALGORITHMIC
+═══════════════════════════════════════════════ */
+const ONES = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf',
+              'dix','onze','douze','treize','quatorze','quinze','seize',
+              'dix-sept','dix-huit','dix-neuf'];
+const TENS = ['','dix','vingt','trente','quarante','cinquante','soixante'];
+
+function numberToFrench(n, feminine = false) {
+  if (n < 0) return 'moins ' + numberToFrench(-n, feminine);
+  if (n === 0) return 'zéro';
+
+  if (n < 20) {
+    if (n === 1 && feminine) return 'une';
+    return ONES[n];
+  }
+
+  if (n < 60) {
+    const tens = Math.floor(n / 10);
+    const ones = n % 10;
+    let result = TENS[tens];
+    if (ones === 0) return result;
+    if (ones === 1) return result + '-et-un';
+    return result + '-' + ONES[ones];
+  }
+
+  if (n < 70) {
+    // 60–69: soixante + 0..9 or soixante-et-un
+    const rem = n - 60;
+    if (rem === 0) return 'soixante';
+    if (rem === 1) return 'soixante-et-un';
+    return 'soixante-' + ONES[rem];
+  }
+
+  if (n < 80) {
+    // 70–79: soixante + 10..19
+    const rem = n - 60; // 10..19
+    return 'soixante-' + ONES[rem];
+  }
+
+  if (n < 100) {
+    // 80–99: quatre-vingt(s)
+    const rem = n - 80;
+    if (rem === 0) return 'quatre-vingts';
+    if (rem === 1) return 'quatre-vingt-un';
+    return 'quatre-vingt-' + ONES[rem];
+  }
+
+  if (n === 100) return 'cent';
+
+  if (n < 200) {
+    const rem = n - 100;
+    return 'cent-' + numberToFrench(rem, feminine);
+  }
+
+  if (n < 1000) {
+    const hundreds = Math.floor(n / 100);
+    const rem = n % 100;
+    const hPrefix = ONES[hundreds] + '-cent';
+    if (rem === 0) return ONES[hundreds] + '-cents';
+    return hPrefix + '-' + numberToFrench(rem, feminine);
+  }
+
+  if (n === 1000) return 'mille';
+
+  if (n < 2000) {
+    const rem = n - 1000;
+    if (rem === 0) return 'mille';
+    return 'mille-' + numberToFrench(rem, feminine);
+  }
+
+  const thousands = Math.floor(n / 1000);
+  const rem = n % 1000;
+  const tStr = numberToFrench(thousands) + '-mille';
+  if (rem === 0) return tStr;
+  return tStr + '-' + numberToFrench(rem, feminine);
+}
+
+// Phonetic approximation (Ukrainian-based)
+const PHONETICS = {
+  'zéro': '[зеро]',
+  'un': '[ан]',
+  'deux': '[дьо]',
+  'trois': '[труа]',
+  'quatre': '[катр]',
+  'cinq': '[санк]',
+  'six': '[сіс]',
+  'sept': '[сет]',
+  'huit': '[уіт]',
+  'neuf': '[нёф]',
+  'dix': '[діс]',
+  'onze': '[онз]',
+  'douze': '[дуз]',
+  'treize': '[трез]',
+  'quatorze': '[катОрз]',
+  'quinze': '[канз]',
+  'seize': '[сез]',
+  'dix-sept': '[ді-сет]',
+  'dix-huit': '[ді-зуіт]',
+  'dix-neuf': '[ді-знёф]',
+  'vingt': '[ван]',
+  'trente': '[трант]',
+  'quarante': '[каррант]',
+  'cinquante': '[санкант]',
+  'soixante': '[суасант]',
+  'soixante-dix': '[суасант-діс]',
+  'quatre-vingts': '[катр-ван]',
+  'quatre-vingt-dix': '[катр-ван-діс]',
+  'cent': '[сан]',
+  'mille': '[міль]',
+};
+
+function getPhonetic(n) {
+  const fr = numberToFrench(n);
+  if (PHONETICS[fr]) return PHONETICS[fr];
+  // Build approximate phonetic from parts
+  const parts = fr.split('-');
+  const ph = parts.map(p => {
+    if (PHONETICS[p]) return PHONETICS[p].replace(/[\[\]]/g,'');
+    return p;
+  }).join('-');
+  return '[' + ph + ']';
+}
+
+/* ═══════════════════════════════════════════════
+   SPEECH SYNTHESIS
+═══════════════════════════════════════════════ */
+function speak(text, lang = 'fr-FR', rate = 0.85) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  u.rate = rate;
+  u.pitch = 1;
+  // Try to find a French voice
+  const voices = window.speechSynthesis.getVoices();
+  const frVoice = voices.find(v => v.lang.startsWith('fr'));
+  if (frVoice) u.voice = frVoice;
+  window.speechSynthesis.speak(u);
+  return u;
+}
+
+/* ═══════════════════════════════════════════════
+   MODULE NAVIGATION
+═══════════════════════════════════════════════ */
+const modules = document.querySelectorAll('.module');
+const navBtns = document.querySelectorAll('.nav-btn');
+
+function showModule(idx) {
+  modules.forEach((m,i) => m.classList.toggle('active', i === idx));
+  navBtns.forEach((b,i) => b.classList.toggle('active', i === idx));
+}
+
+/* ═══════════════════════════════════════════════
+   MODULE 1: Build number grid
+═══════════════════════════════════════════════ */
+function buildGrid() {
+  const grid = document.getElementById('numbersGrid');
+  for (let i = 0; i <= 100; i++) {
+    const fr = numberToFrench(i);
+    const ph = getPhonetic(i);
+    const card = document.createElement('div');
+    card.className = 'num-card';
+    card.innerHTML = `
+      <div class="digit">${i}</div>
+      <div class="french">${fr}</div>
+      <div class="phonetic">${ph}</div>
+      <button class="speak-mini" onclick="event.stopPropagation();speak('${fr.replace(/'/g,"\\'")}')">🔊</button>
+    `;
+    card.addEventListener('click', () => speak(fr));
+    grid.appendChild(card);
+  }
+}
+buildGrid();
+
+/* ═══════════════════════════════════════════════
+   MODULE 2: Dictée
+═══════════════════════════════════════════════ */
+let dicteeNum = 71;
+let dicteeCorrect = 0, dicteeWrong = 0, dicteeStreak = 0;
+let dMin = 0, dMax = 100;
+
+function updateRange() {
+  dMin = parseInt(document.getElementById('d-min').value);
+  dMax = parseInt(document.getElementById('d-max').value);
+  if (dMin >= dMax) dMax = dMin + 1;
+  document.getElementById('d-min-val').textContent = dMin;
+  document.getElementById('d-max-val').textContent = dMax;
+}
+
+function newDicteeNumber() {
+  dicteeNum = Math.floor(Math.random() * (dMax - dMin + 1)) + dMin;
+  document.getElementById('dicteeNumber').textContent = dicteeNum;
+  document.getElementById('dicteeInput').value = '';
+  document.getElementById('dicteeInput').className = 'text-input';
+  const fb = document.getElementById('dicteeFeedback');
+  fb.className = 'feedback-box hidden';
+  fb.innerHTML = '';
+  document.getElementById('dicteeInput').focus();
+}
+
+function speakCurrent(type) {
+  if (type === 'dictee') speak(numberToFrench(dicteeNum));
+  if (type === 'pronun') speak(numberToFrench(pronunNum));
+}
+
+function diffHighlight(user, correct) {
+  // Return HTML with diff highlighted
+  let result = '';
+  const maxLen = Math.max(user.length, correct.length);
+  let userArr = user.split('');
+  let corrArr = correct.split('');
+  for (let i = 0; i < corrArr.length; i++) {
+    if (i < userArr.length && userArr[i] === corrArr[i]) {
+      result += `<span class="highlight-correct">${corrArr[i]}</span>`;
+    } else {
+      result += `<span class="highlight-diff">${corrArr[i]}</span>`;
+    }
+  }
+  return result;
+}
+
+function checkDictee() {
+  const input = document.getElementById('dicteeInput');
+  const fb = document.getElementById('dicteeFeedback');
+  const correct = numberToFrench(dicteeNum);
+  const user = input.value.trim().toLowerCase();
+
+  if (!user) {
+    fb.className = 'feedback-box hint';
+    fb.textContent = '💡 Введіть слово французькою!';
+    return;
+  }
+
+  if (user === correct) {
+    input.className = 'text-input correct';
+    fb.className = 'feedback-box success';
+    fb.innerHTML = `✅ <strong>Чудово!</strong> ${correct} — правильно!`;
+    dicteeCorrect++;
+    dicteeStreak++;
+    updateDicteeScore();
+    setTimeout(newDicteeNumber, 1800);
+  } else {
+    input.className = 'text-input wrong';
+    dicteeWrong++;
+    dicteeStreak = 0;
+    updateDicteeScore();
+
+    // Analyze error
+    let hint = '';
+    const correctParts = correct.split('-');
+    const userParts = user.split('-');
+
+    if (user.replace(/-/g,'') === correct.replace(/-/g,'') || 
+        user.replace(/ /g,'-') !== correct) {
+      // Hyphen issue
+      const hasEtUn = correct.includes('-et-');
+      if (hasEtUn && !user.includes('-et-')) {
+        hint = '⚠️ Правило: між "soixante/trente/..." та "un" потрібен дефіс: <code>-et-un</code>';
+      } else {
+        hint = '⚠️ Увага на дефіси! У французьких числівниках слова з\'єднуються через <code>-</code>';
+      }
+    }
+    if (correct.includes('vingts') && !correct.includes('vingts-') && user.includes('vingt') && !user.includes('vingts')) {
+      hint = '⚠️ Після <code>quatre-vingt</code> без одиниць пишеться -s: <code>quatre-vingts</code>';
+    }
+    if (!hint) {
+      hint = '💡 Перевірте написання ще раз';
+    }
+
+    fb.className = 'feedback-box error';
+    fb.innerHTML = `❌ Правильно: <strong>${diffHighlight(user, correct)}</strong><br><small style="margin-top:4px;display:block">${hint}</small>`;
+  }
+}
+
+function updateDicteeScore() {
+  document.getElementById('d-correct').textContent = dicteeCorrect;
+  document.getElementById('d-wrong').textContent = dicteeWrong;
+  document.getElementById('d-streak').textContent = dicteeStreak;
+}
+
+document.getElementById('dicteeInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkDictee();
+});
+document.getElementById('dicteeNumber').addEventListener('click', () => speakCurrent('dictee'));
+
+// Init
+newDicteeNumber();
+
+/* ═══════════════════════════════════════════════
+   MODULE 3: Compréhension Orale
+═══════════════════════════════════════════════ */
+let oralMin = 0, oralMax = 100;
+let oralNum = null;
+let blitzMode = false;
+let blitzNums = [], blitzIdx = 0, blitzScore = 0, blitzTimer = null, blitzTime = 10;
+
+function setOralRange(min, max, btn) {
+  oralMin = min; oralMax = max;
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  newOralNumber(false);
+}
+
+function newOralNumber(speak_now = true) {
+  oralNum = Math.floor(Math.random() * (oralMax - oralMin + 1)) + oralMin;
+  document.getElementById('oralInput').value = '';
+  document.getElementById('oralInput').className = 'number-input-large';
+  const fb = document.getElementById('oralFeedback');
+  fb.className = 'feedback-box hidden';
+  const rev = document.getElementById('revealBox');
+  rev.classList.remove('visible');
+  rev.textContent = '—';
+  if (speak_now) playOralNumber();
+}
+
+function playOralNumber() {
+  if (oralNum === null) newOralNumber(false);
+  const btn = document.getElementById('listenBtn');
+  btn.classList.add('playing');
+  const u = speak(numberToFrench(oralNum));
+  if (u) u.onend = () => btn.classList.remove('playing');
+  setTimeout(() => btn.classList.remove('playing'), 3000);
+}
+
+function checkOral() {
+  const input = document.getElementById('oralInput');
+  const fb = document.getElementById('oralFeedback');
+  const val = parseInt(input.value);
+  if (isNaN(val)) { fb.className='feedback-box hint'; fb.textContent='Введіть число цифрами!'; return; }
+
+  const rev = document.getElementById('revealBox');
+  rev.textContent = oralNum;
+  rev.classList.add('visible');
+
+  if (val === oralNum) {
+    input.className = 'number-input-large correct';
+    fb.className = 'feedback-box success';
+    fb.innerHTML = `✅ Правильно! <strong>${oralNum}</strong> = ${numberToFrench(oralNum)}`;
+    setTimeout(() => newOralNumber(true), 2000);
+  } else {
+    input.className = 'number-input-large wrong';
+    fb.className = 'feedback-box error';
+    fb.innerHTML = `❌ Ви ввели <strong>${val}</strong>, а звучало <strong>${oralNum}</strong> (${numberToFrench(oralNum)})`;
+  }
+}
+
+document.getElementById('oralInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkOral();
+});
+
+// BLITZ
+function startBlitz() {
+  blitzNums = [];
+  for (let i = 0; i < 10; i++) {
+    blitzNums.push(Math.floor(Math.random() * (oralMax - oralMin + 1)) + oralMin);
+  }
+  blitzIdx = 0; blitzScore = 0;
+  document.getElementById('oral-normal-mode').style.display = 'none';
+  document.getElementById('oral-blitz-mode').style.display = 'block';
+  buildBlitzDots();
+  nextBlitz();
+}
+
+function buildBlitzDots() {
+  const p = document.getElementById('blitzProgress');
+  p.innerHTML = '';
+  for (let i = 0; i < 10; i++) {
+    const d = document.createElement('div');
+    d.className = 'blitz-dot' + (i === 0 ? ' current' : '');
+    d.id = 'bdot-' + i;
+    p.appendChild(d);
+  }
+}
+
+function nextBlitz() {
+  if (blitzIdx >= 10) { endBlitz(); return; }
+  document.getElementById('blitzInput').value = '';
+  document.getElementById('blitzInput').className = 'number-input-large';
+  document.getElementById('blitzFeedback').className = 'feedback-box hidden';
+  updateBlitzDots();
+  blitzTime = 10;
+  updateBlitzTimer();
+  clearInterval(blitzTimer);
+  blitzTimer = setInterval(() => {
+    blitzTime -= 0.1;
+    updateBlitzTimer();
+    if (blitzTime <= 0) { wrongBlitz(); }
+  }, 100);
+  // Auto play
+  setTimeout(() => {
+    const btn = document.getElementById('blitzListenBtn');
+    btn.classList.add('playing');
+    const u = speak(numberToFrench(blitzNums[blitzIdx]));
+    if (u) u.onend = () => btn.classList.remove('playing');
+    setTimeout(() => btn.classList.remove('playing'), 3000);
+  }, 200);
+}
+
+function blitzPlay() {
+  const btn = document.getElementById('blitzListenBtn');
+  btn.classList.add('playing');
+  const u = speak(numberToFrench(blitzNums[blitzIdx]));
+  if (u) u.onend = () => btn.classList.remove('playing');
+  setTimeout(() => btn.classList.remove('playing'), 3000);
+}
+
+function updateBlitzTimer() {
+  const el = document.getElementById('blitzTimer');
+  el.textContent = Math.max(0, blitzTime).toFixed(1);
+  el.className = 'blitz-timer' + (blitzTime < 3 ? ' urgent' : '');
+}
+
+function updateBlitzDots() {
+  for (let i = 0; i < 10; i++) {
+    const d = document.getElementById('bdot-' + i);
+    if (!d) continue;
+    d.className = 'blitz-dot';
+    if (i < blitzIdx) d.classList.add('done');
+    if (i === blitzIdx) d.classList.add('current');
+  }
+}
+
+function checkBlitzAuto() {
+  const input = document.getElementById('blitzInput');
+  const val = parseInt(input.value);
+  if (!isNaN(val) && String(val).length >= String(blitzNums[blitzIdx]).length) {
+    if (val === blitzNums[blitzIdx]) correctBlitz();
+    else if (String(val).length > String(blitzNums[blitzIdx]).length) wrongBlitz();
+  }
+}
+
+function correctBlitz() {
+  clearInterval(blitzTimer);
+  blitzScore++;
+  const d = document.getElementById('bdot-' + blitzIdx);
+  if (d) d.classList.add('done');
+  blitzIdx++;
+  const fb = document.getElementById('blitzFeedback');
+  fb.className = 'feedback-box success';
+  fb.textContent = '✅ Вірно! +1';
+  setTimeout(nextBlitz, 600);
+}
+
+function wrongBlitz() {
+  clearInterval(blitzTimer);
+  const d = document.getElementById('bdot-' + blitzIdx);
+  if (d) { d.className = 'blitz-dot wrong-dot'; }
+  const fb = document.getElementById('blitzFeedback');
+  fb.className = 'feedback-box error';
+  fb.textContent = `❌ Відповідь: ${blitzNums[blitzIdx]} (${numberToFrench(blitzNums[blitzIdx])})`;
+  blitzIdx++;
+  setTimeout(nextBlitz, 1200);
+}
+
+function endBlitz() {
+  clearInterval(blitzTimer);
+  const stars = blitzScore >= 9 ? '⭐⭐⭐' : blitzScore >= 6 ? '⭐⭐' : '⭐';
+  document.getElementById('oral-blitz-mode').innerHTML = `
+    <div class="result-screen">
+      <div class="result-stars">${stars}</div>
+      <div class="result-score">${blitzScore}/10</div>
+      <div class="result-label">правильних відповідей у Бліц-режимі</div>
+      <div class="btn-row" style="justify-content:center;margin-top:1.5rem;">
+        <button class="btn btn-primary" onclick="location.reload()">Ще раз</button>
+        <button class="btn btn-secondary" onclick="stopBlitz()">Назад</button>
+      </div>
+    </div>`;
+}
+
+function stopBlitz() {
+  clearInterval(blitzTimer);
+  document.getElementById('oral-normal-mode').style.display = 'block';
+  document.getElementById('oral-blitz-mode').style.display = 'none';
+  // Reset blitz div
+  document.getElementById('oral-blitz-mode').innerHTML = `
+    <div class="mode-badge">⚡ БЛІЦ-РЕЖИМ</div>
+    <div class="blitz-timer" id="blitzTimer">10.0</div>
+    <div class="blitz-progress" id="blitzProgress"></div>
+    <button class="listen-btn" id="blitzListenBtn" onclick="blitzPlay()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      </svg>
+      Прослухати
+    </button>
+    <input type="number" class="number-input-large" id="blitzInput" placeholder="?" autocomplete="off" oninput="checkBlitzAuto()">
+    <div class="feedback-box hidden" id="blitzFeedback"></div>
+    <div style="margin-top:1rem;"><button class="btn btn-red" onclick="stopBlitz()">✕ Зупинити</button></div>`;
+}
+
+// Init oral
+newOralNumber(false);
+
+/* ═══════════════════════════════════════════════
+   MODULE 4: Prononciation
+═══════════════════════════════════════════════ */
+let pronunNum = 99;
+let pronunCorrect = 0, pronunStreak = 0;
+let recognition = null;
+let micSupported = false;
+
+// Detect speech recognition support
+const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+function initPronunUI() {
+  micSupported = !!SpeechRecognitionAPI;
+
+  const micBtn = document.getElementById('micBtn');
+  const fallbackArea = document.getElementById('pronunFallback');
+  const micArea = document.getElementById('pronunMicArea');
+  const supportNote = document.getElementById('micSupportNote');
+
+  if (!micSupported) {
+    // Hide mic, show text fallback
+    micArea.style.display = 'none';
+    fallbackArea.style.display = 'block';
+    supportNote.innerHTML = '⚠️ Ваш браузер або пристрій не підтримує розпізнавання мови.<br><small>Введіть слово вручну нижче — ми перевіримо правопис.</small>';
+  } else {
+    micArea.style.display = 'block';
+    fallbackArea.style.display = 'none';
+    supportNote.textContent = '';
+  }
+}
+
+function updatePronunRange() {
+  const max = parseInt(document.getElementById('p-max').value);
+  document.getElementById('p-max-val').textContent = max;
+}
+
+function newPronunNumber() {
+  const max = parseInt(document.getElementById('p-max').value);
+  pronunNum = Math.floor(Math.random() * max) + 1;
+  document.getElementById('pronunNumber').textContent = pronunNum;
+  document.getElementById('pronunFrench').textContent = numberToFrench(pronunNum);
+  document.getElementById('pronunPhonetic').textContent = getPhonetic(pronunNum);
+  const res = document.getElementById('recognitionResult');
+  res.className = 'recognition-result empty';
+  res.textContent = micSupported
+    ? 'Натисніть мікрофон і вимовте число французькою'
+    : 'Введіть число французькою нижче і натисніть «Перевірити»';
+  // Clear fallback input
+  const fi = document.getElementById('fallbackInput');
+  if (fi) { fi.value = ''; fi.className = 'text-input'; }
+}
+
+// ── Fallback: text check ──
+function checkFallback() {
+  const fi = document.getElementById('fallbackInput');
+  const res = document.getElementById('recognitionResult');
+  const user = fi.value.trim().toLowerCase();
+  const target = numberToFrench(pronunNum).toLowerCase();
+
+  if (!user) return;
+
+  const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s-]/g,'');
+  const dist = levenshtein(normalize(user), normalize(target));
+  const match = dist <= Math.max(2, Math.floor(target.length * 0.15));
+
+  if (match) {
+    pronunCorrect++;
+    pronunStreak++;
+    fi.className = 'text-input correct';
+    res.className = 'recognition-result great';
+    res.innerHTML = `✅ <strong>Чудово!</strong> Ви написали: "${user}"<br><small>Правильно: ${target}</small>`;
+  } else {
+    pronunStreak = 0;
+    fi.className = 'text-input wrong';
+    res.className = 'recognition-result try-again';
+    res.innerHTML = `🔄 Майже! Ви написали: "<em>${user}</em>"<br><small>Правильно: <strong>${target}</strong></small>`;
+  }
+  document.getElementById('p-streak').textContent = pronunStreak;
+  document.getElementById('p-correct').textContent = pronunCorrect;
+}
+
+// ── Mic recognition ──
+function startRecognition() {
+  if (!micSupported) return;
+
+  const btn = document.getElementById('micBtn');
+  const res = document.getElementById('recognitionResult');
+
+  // Stop any ongoing recognition
+  if (recognition) { try { recognition.abort(); } catch(e){} }
+
+  recognition = new SpeechRecognitionAPI();
+  recognition.lang = 'fr-FR';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 5;
+
+  btn.classList.add('listening');
+  res.className = 'recognition-result empty';
+  res.textContent = '🎤 Говоріть...';
+
+  recognition.onresult = (event) => {
+    btn.classList.remove('listening');
+    const results = event.results[0];
+    const heard = Array.from({length: results.length}, (_,i) => results[i].transcript.toLowerCase().trim());
+    const target = numberToFrench(pronunNum).toLowerCase();
+    const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s-]/g,'');
+    const targetNorm = normalize(target);
+
+    const match = heard.some(h => {
+      const hn = normalize(h);
+      return hn === targetNorm ||
+             hn.includes(targetNorm) ||
+             levenshtein(hn, targetNorm) <= Math.max(2, Math.floor(targetNorm.length * 0.15));
+    });
+
+    if (match) {
+      pronunCorrect++;
+      pronunStreak++;
+      res.className = 'recognition-result great';
+      res.innerHTML = `✅ <strong>Чудово!</strong> Ми почули: "${heard[0]}"<br><small>Правильно: ${target}</small>`;
+    } else {
+      pronunStreak = 0;
+      res.className = 'recognition-result try-again';
+      res.innerHTML = `🔄 Спробуй ще раз, ми почули: "<em>${heard[0]}</em>"<br><small>Потрібно: ${target}</small>`;
+    }
+    document.getElementById('p-streak').textContent = pronunStreak;
+    document.getElementById('p-correct').textContent = pronunCorrect;
+  };
+
+  recognition.onerror = (e) => {
+    btn.classList.remove('listening');
+    if (e.error === 'not-allowed') {
+      // Permission denied — switch to fallback
+      micSupported = false;
+      document.getElementById('pronunMicArea').style.display = 'none';
+      document.getElementById('pronunFallback').style.display = 'block';
+      document.getElementById('micSupportNote').innerHTML =
+        '🔒 Доступ до мікрофона заблоковано.<br><small>Введіть слово вручну нижче або дозвольте доступ у налаштуваннях браузера.</small>';
+      res.className = 'recognition-result empty';
+      res.textContent = 'Введіть число французькою нижче і натисніть «Перевірити»';
+    } else if (e.error === 'no-speech') {
+      res.className = 'recognition-result try-again';
+      res.textContent = '🔇 Не почули звуку. Спробуйте ще раз — говоріть голосніше.';
+    } else {
+      res.className = 'recognition-result try-again';
+      res.textContent = `⚠️ Помилка: ${e.error}. Спробуйте ще раз.`;
+    }
+  };
+
+  recognition.onend = () => {
+    btn.classList.remove('listening');
+  };
+
+  try {
+    recognition.start();
+  } catch(e) {
+    btn.classList.remove('listening');
+    res.className = 'recognition-result try-again';
+    res.textContent = '⚠️ Не вдалося запустити мікрофон. Спробуйте перезавантажити сторінку.';
+  }
+}
+
+function levenshtein(a, b) {
+  const dp = Array.from({length: a.length+1}, (_,i) =>
+    Array.from({length: b.length+1}, (_,j) => i===0?j:j===0?i:0));
+  for (let i=1;i<=a.length;i++) for (let j=1;j<=b.length;j++) {
+    dp[i][j] = a[i-1]===b[j-1] ? dp[i-1][j-1] :
+               1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+  }
+  return dp[a.length][b.length];
+}
+
+// Init
+newPronunNumber();
+initPronunUI();
+
+/* ═══════════════════════════════════════════════
+   VOICES — wait for them to load
+═══════════════════════════════════════════════ */
+if (window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+  // Trigger voice load
+  window.speechSynthesis.getVoices();
+}
+</script>
+</body>
+</html>
